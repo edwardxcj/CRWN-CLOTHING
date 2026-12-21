@@ -19,13 +19,13 @@ export const Input = styled.input`
   font-size: 1rem;
 
   &:focus {
-    border-color: var(--olive);
-    outline: 1px solid var(--olive);
+    border-color: var(--accent-ink);
+    outline: 1px solid var(--accent-ink);
     outline-offset: 0;
   }
 
   &[aria-invalid="true"] {
-    border-color: #9b2f25;
+    border-color: var(--error);
   }
 `;
 

@@ -183,6 +183,7 @@ const AccountDashboard = ({
           <span aria-hidden="true">/</span>
           <span aria-current="page">My account</span>
         </nav>
+        <p className="eyebrow account-dashboard__eyebrow">Your everyday, all together.</p>
         <h1 id="account-dashboard-title">My account</h1>
       </header>
 
@@ -207,6 +208,8 @@ const AccountDashboard = ({
           </div>
 
           <nav className="account-dashboard__shortcuts" aria-label="Shopping shortcuts">
+            <a href="#demo-orders"><StoreIcon name="card" size={18} />Demo orders<StoreIcon name="arrow" size={15} /></a>
+            <a href="#personal-details"><StoreIcon name="user" size={18} />Personal details<StoreIcon name="arrow" size={15} /></a>
             <a href="#address-book"><StoreIcon name="bag" size={18} />Addresses<StoreIcon name="arrow" size={15} /></a>
             {isCatalogAdmin(user) && <Link to="/admin"><StoreIcon name="crown" size={18} />Manage catalog<StoreIcon name="arrow" size={15} /></Link>}
             <Link to="/wishlist">
@@ -214,11 +217,6 @@ const AccountDashboard = ({
               Wishlist
               <StoreIcon name="arrow" size={15} />
             </Link>
-            <a href="#demo-orders">
-              <StoreIcon name="card" size={18} />
-              Demo orders
-              <StoreIcon name="arrow" size={15} />
-            </a>
             <Link to="/shop">
               <StoreIcon name="arrow" size={18} />
               Continue shopping
@@ -233,7 +231,12 @@ const AccountDashboard = ({
         </aside>
 
         <div className="account-dashboard__panels">
-          <section className="account-dashboard__panel" aria-labelledby="profile-details-title">
+          <div className="account-dashboard__welcome">
+            <h2>Good to see you{profileName ? `, ${profileName.split(/\s+/)[0]}` : ""}.</h2>
+            <p>Your orders, saved details and next everyday favourites.</p>
+          </div>
+          <DemoOrders userId={user.uid} className="account-dashboard__panel" />
+          <section id="personal-details" className="account-dashboard__panel" aria-labelledby="profile-details-title">
             <div className="account-dashboard__panel-heading">
               <h2 id="profile-details-title">Personal details</h2>
               {!editing && (
@@ -340,7 +343,6 @@ const AccountDashboard = ({
             </div>
           </section>
 
-          <DemoOrders userId={user.uid} className="account-dashboard__panel" />
           <AddressBook />
 
           <section className="account-dashboard__panel" aria-labelledby="sign-in-details-title">

@@ -6,7 +6,7 @@ import WishlistButton from "../wishlist-button/wishlist-button.component";
 import { CartContext } from "../../contexts/cart.context";
 import { catalogGallery } from "../../utils/catalog/catalog-image";
 import ProductSizeGuide from "./product-size-guide.component";
-import { formatPrice } from "../../utils/catalog/catalog.utils";
+import { categoryLabel, formatPrice } from "../../utils/catalog/catalog.utils";
 import { getCartItemKey, getProductOptions, selectedVariantItem } from "../../utils/catalog/product-variants";
 import { getProductDetailCopy } from "./product-details.copy";
 
@@ -81,8 +81,9 @@ const ProductDetails = ({ product, onAddToCart, backLink }) => {
     <div className="product-details">
       <ProductPhoto key={product.id} photos={photos} name={name} />
       <div className="product-details__summary">
+        <div className="product-details__eyebrow"><span>The everyday collection</span><span>{options.brand}{product.category ? ` / ${categoryLabel(product.category)}` : ""}</span></div>
         <h1>{name}</h1>
-        <p className="product-details__price">{formatPrice(price)}</p>
+        <p className="product-details__price">{formatPrice(price)} <span>USD</span></p>
         {description && <p className="product-details__description">{description}</p>}
 
         <div className="product-details__options">
@@ -136,6 +137,11 @@ const ProductDetails = ({ product, onAddToCart, backLink }) => {
           {backLink}
         </div>
 
+        <div className="product-details__services">
+          <p><StoreIcon name="bag" size={15} />Delivery options at checkout</p>
+          <p><StoreIcon name="card" size={15} />Demo checkout. No money is charged.</p>
+        </div>
+
         {details && (
           <dl className="product-details__specs">
             <div>
@@ -150,6 +156,12 @@ const ProductDetails = ({ product, onAddToCart, backLink }) => {
         )}
 
         <ProductSizeGuide product={product} />
+
+        <details className="product-details__delivery">
+          <summary>Delivery &amp; returns</summary>
+          <p>Choose Standard or Express demo delivery at checkout. Your delivery details, order progress and demo return requests stay together in your account.</p>
+          <a className="store-text-link" href="/help">Help &amp; returns ↗</a>
+        </details>
 
       </div>
     </div>

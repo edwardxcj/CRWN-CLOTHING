@@ -5,9 +5,9 @@
 
   h1 {
     margin: 1.1rem 0 clamp(2rem, 4vw, 3.5rem);
-    font-family: var(--font-display, Georgia, serif);
+    font-family: var(--font-display, Manrope, Arial, sans-serif);
     font-size: clamp(2.75rem, 6vw, 5rem);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.08;
     letter-spacing: -.04em;
   }
@@ -33,7 +33,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(17rem, .48fr);
   gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
+  align-items: flex-start;
 }
 
 .checkout__items-heading {
@@ -53,13 +53,13 @@
 .checkout__summary {
   padding: clamp(1.4rem, 3vw, 2rem);
   border: 1px solid var(--line, #d9d6cc);
-  background: #efede5;
+  background: var(--surface);
 
   h2 {
     margin: 0 0 1.5rem;
-    font-family: var(--font-display, Georgia, serif);
+    font-family: var(--font-display, Manrope, Arial, sans-serif);
     font-size: clamp(1.45rem, 2vw, 1.85rem);
-    font-weight: 400;
+    font-weight: 500;
   }
 
   .store-button {
@@ -93,7 +93,7 @@
   max-width: 42rem;
   padding: clamp(1.4rem, 4vw, 2.5rem);
   border: 1px solid var(--line, #d9d6cc);
-  background: #efede5;
+  background: var(--surface);
 
   p { margin-bottom: 1.5rem; }
 }
@@ -137,7 +137,7 @@
 
 .checkout__payment-error {
   margin-block: .75rem;
-  color: #982f28;
+  color: var(--error);
   font-size: .85rem;
 }
 
@@ -146,7 +146,7 @@
   width: 2.75rem;
   aspect-ratio: 1;
   place-items: center;
-  color: var(--white, #fffcf6);
+  color: var(--on-accent);
   background: var(--olive, #3c4430);
   margin-bottom: 1rem;
 }
@@ -178,9 +178,9 @@
 
   h2 {
     margin: .9rem 0 1.5rem;
-    font-family: var(--font-display, Georgia, serif);
+    font-family: var(--font-display, Manrope, Arial, sans-serif);
     font-size: 1.7rem;
-    font-weight: 400;
+    font-weight: 500;
   }
 }
 
@@ -191,3 +191,10 @@
 }
 .checkout__delivery-receipt { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .checkout__delivery-receipt h2 { font-size: 1.1rem; margin-bottom: .7rem; }
+
+.checkout h1 { letter-spacing: -.055em; }
+.checkout__summary h2, .checkout__empty h2 { letter-spacing: -.04em; }
+.checkout__summary { background: var(--white); }
+.checkout__receipt { max-width: 48rem; background: var(--white); }
+.checkout__delivery-receipt p { overflow-wrap: anywhere; }
+@media (min-width: 871px) { .checkout__summary { position: sticky; top: 24px; } }

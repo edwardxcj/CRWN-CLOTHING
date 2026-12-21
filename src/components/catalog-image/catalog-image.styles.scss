@@ -2,7 +2,7 @@
   display: grid;
   place-items: center;
   text-align: center;
-  background: #eae7df;
+  background: var(--surface);
   color: var(--muted);
   font-size: 0.8rem;
 }
