@@ -1,5 +1,5 @@
-.recent-products { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-.recent-products h2 { margin: 0 0 1.5rem; font: 400 clamp(2rem,4vw,3.2rem)/1.1 var(--font-display); letter-spacing: -.03em; }
-.recent-products__grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2rem; }
-@media(max-width:850px) { .recent-products__grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem; } }
-@media(max-width:640px) { .recent-products__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; } }
+.recent-products { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 2rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); }
+.recent-products h2 { margin: 0 0 1.5rem; font: 500 clamp(1.8rem,3.5vw,3rem)/1.12 var(--font-display); letter-spacing: -.055em; }
+.recent-products__grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.4rem; }
+@media(max-width:850px) { .recent-products__grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; } }
+@media(max-width:640px) { .recent-products { margin-top: 2.5rem; padding-top: 1.6rem; } .recent-products__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; } }

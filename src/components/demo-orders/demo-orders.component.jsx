@@ -79,7 +79,7 @@ const DemoOrderHistory = ({ userId }) => {
               <Link className="demo-orders__image" to={`/orders/${order.id}`} aria-label={`Manage order ${order.id}`}>
                 <CatalogImage photo={catalogPhoto(order.items[0])} alt="" sizes="72px" />
               </Link>
-              <div>
+              <div className="demo-orders__summary">
                 <p className="demo-orders__reference">{order.id}</p>
                 <p className="demo-orders__product">{order.items[0].name}{order.items.length > 1 ? ` + ${order.items.length - 1} more` : ""}</p>
                 <p className="demo-orders__details">{[order.items[0].color, order.items[0].size].filter(Boolean).join(" · ")}</p>

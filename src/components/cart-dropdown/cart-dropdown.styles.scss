@@ -37,9 +37,9 @@ body:has(.bag-drawer[open]) {
 
   h2 {
     margin: 0;
-    font-family: var(--font-display, Georgia, serif);
+    font-family: var(--font-display, Manrope, Arial, sans-serif);
     font-size: 2.2rem;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.1;
   }
 
@@ -63,7 +63,7 @@ body:has(.bag-drawer[open]) {
   cursor: pointer;
 
   &:hover {
-    background: #eeebe3;
+    background: var(--surface);
   }
 }
 
@@ -126,3 +126,7 @@ body:has(.bag-drawer[open]) {
     font-size: 1.05rem;
   }
 }
+
+.bag-drawer__header h2 { letter-spacing: -.05em; }
+.bag-drawer__footer { background: var(--white); }
+.bag-drawer .cart-sync-notice { margin: 0; border-inline: 0; }

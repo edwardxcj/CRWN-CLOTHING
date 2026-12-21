@@ -63,6 +63,7 @@ const Authentication = () => {
         <header className="account-intro">
           <span className="account-wordmark">CRWN CLOTHING</span>
           <h1 id="account-title">Your account.</h1>
+          <p className="account-intro__copy">Good pieces. Great possibilities. Keep your everyday favourites, orders and details together.</p>
           <Link className="account-shop-link" to="/shop">
             Explore the shop <span aria-hidden="true">↗</span>
           </Link>

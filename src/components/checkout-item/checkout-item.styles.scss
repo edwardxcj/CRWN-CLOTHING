@@ -15,7 +15,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #eeebe3;
+  background: var(--surface);
 
   > * {
     width: 100%;
@@ -75,7 +75,7 @@
 }
 
 .bag-line__stock {
-  color: #8c3c2c;
+  color: var(--error);
 }
 
 .bag-line__controls {
@@ -105,7 +105,7 @@
     cursor: pointer;
 
     &:hover {
-      background: #eeebe3;
+      background: var(--surface);
     }
 
     &:disabled {
@@ -144,7 +144,7 @@
   grid-template-areas:
     "photo description total"
     "photo controls controls";
-  align-items: start;
+  align-items: flex-start;
   gap: .55rem 1rem;
   padding-block: 1rem;
 
@@ -167,7 +167,7 @@
     grid-template-areas:
       "photo description total"
       "photo controls controls";
-    align-items: start;
+    align-items: flex-start;
     gap: .55rem 1rem;
 
     .bag-line__total {
@@ -190,3 +190,7 @@
     column-gap: .55rem;
   }
 }
+
+.bag-line__size select { min-height: 44px; }
+.bag-line__quantity button { min-height: 44px; }
+.bag-line__remove { min-height: 44px; }

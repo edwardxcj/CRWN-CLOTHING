@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { catalogPhoto } from "../../utils/catalog/catalog-image";
 import { categoryLabel, formatPrice, isSameTabLinkClick, productPath } from "../../utils/catalog/catalog.utils";
+import { getProductOptions } from "../../utils/catalog/product-variants";
 import CatalogImage from "../catalog-image/catalog-image.component";
 import WishlistButton from "../wishlist-button/wishlist-button.component";
 
@@ -13,6 +14,7 @@ const cardPhotoSizes = "(max-width: 700px) 46vw, (max-width: 850px) 30vw, (max-w
 const ProductCard = ({ product, category = product.category, catalogReturn, rememberCatalogPosition }) => {
   const { name, price } = product;
   const nameId = useId();
+  const color = getProductOptions(product).colors[0];
 
   return (
     <article className="product-card">
@@ -33,7 +35,10 @@ const ProductCard = ({ product, category = product.category, catalogReturn, reme
             sizes={cardPhotoSizes}
           />
         </div>
-        {category && <span className="product-card__category">{categoryLabel(category)}</span>}
+        {category && <span className="product-card__category">
+          {categoryLabel(category)}
+          {color && <span className="product-card__colour" aria-hidden="true"><span style={{ backgroundColor: color.swatch }} />{color.name}</span>}
+        </span>}
         <div className="product-card__info">
           <span id={nameId} className="product-card__name">{name}</span>
           <span className="product-card__price">{formatPrice(price)}</span>
