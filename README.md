@@ -6,7 +6,7 @@ The AFTERHOURS visual design pairs monochrome campaign imagery with acid-green a
 
 [Explore the live storefront](https://crownclothings.com/)
 
-![CRWN Clothing homepage with The Everyday Edit and links to product categories](docs/images/storefront.webp)
+[![CRWN Clothing’s monochrome AFTERHOURS storefront with acid-green accents](docs/images/afterhours.jpg)](https://crownclothings.com/)
 
 ## Features
 
