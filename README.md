@@ -71,3 +71,9 @@ Owner catalog changes appear in the running storefront immediately. Search/share
 Disconnected emulator fixture builds can use `CRWN_QA_OFFLINE_CATALOG=1` in a scratch copy without a `.git` directory. This setting is rejected for Netlify deployments.
 
 Netlify publishes the `build` directory. Known client routes can be opened directly, while unknown URLs use the custom 404 page with a 404 response. Deploy the matching Firestore rules when changing the stored schemas or access checks.
+
+### GitHub deployment status
+
+Netlify publishes [Production](https://crownclothings.com/) from `master` and creates a separate preview for each pull request. The [verification workflow](.github/workflows/verify-netlify.yml) tracks production and same-repository previews in GitHub Deployments. It checks the public build’s `deploy-revision.txt` against the expected commit, then loads the storefront and its JavaScript bundle. A previous build still serving the same URL cannot pass the revision check.
+
+If verification fails, check the Netlify deploy log for that commit first. Update the workflow URLs if the production domain or Netlify project name changes. The workflow needs no hosting credentials.

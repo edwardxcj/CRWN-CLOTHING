@@ -3,7 +3,21 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const { fetchCatalogOverrides, loadCatalogOverrides, exportPages, loadBundledCatalog } = require("../scripts/export-pages.cjs");
+const { fetchCatalogOverrides, loadCatalogOverrides, exportPages, loadBundledCatalog, writeDeployRevision } = require("../scripts/export-pages.cjs");
+
+test("only a Netlify Git build publishes its exact revision", async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "crwn-revision-"));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.mkdir(path.join(root, "build"));
+  const marker = path.join(root, "build/deploy-revision.txt");
+  const sha = "a1".repeat(20);
+  await writeDeployRevision(root, { COMMIT_REF: sha });
+  await writeDeployRevision(root, { NETLIFY: "true" });
+  await assert.rejects(writeDeployRevision(root, { NETLIFY: "true", COMMIT_REF: "master" }), /Invalid/);
+  await assert.rejects(fs.stat(marker), { code: "ENOENT" });
+  await writeDeployRevision(root, { NETLIFY: "true", COMMIT_REF: sha });
+  assert.equal(await fs.readFile(marker, "utf8"), sha + "\n");
+});
 
 test("bundled catalog loads independently of the package module type", async () => {
   const catalog = await loadBundledCatalog(path.resolve(__dirname, ".."));
