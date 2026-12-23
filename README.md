@@ -2,6 +2,8 @@
 
 CRWN Clothing is a responsive fashion storefront built with React and Firebase. It covers product discovery, an account-synced shopping bag, simulated checkout, delivery and returns, with an account center and an owner catalog dashboard.
 
+The AFTERHOURS visual design pairs monochrome campaign imagery with acid-green actions, Space Grotesk headings and a compact shopping layout. It carries across the storefront, product details, account, order center and catalog dashboard, with responsive layouts and system-aware light and dark surfaces.
+
 [Explore the live storefront](https://crownclothings.com/)
 
 ![CRWN Clothing homepage with The Everyday Edit and links to product categories](docs/images/storefront.webp)

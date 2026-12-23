@@ -5,7 +5,7 @@ import { catalogProducts, categoryLabel } from "../../utils/catalog/catalog.util
 import { catalogPhoto } from "../../utils/catalog/catalog-image";
 
 const site = "https://crownclothings.com";
-const pages = { "/": "The Everyday Edit", "/shop": "Shop all", "/wishlist": "Your wishlist", "/auth": "My account", "/checkout": "Shopping bag", "/help": "Help & returns", "/admin": "Manage catalog" };
+const pages = { "/": "AFTERHOURS", "/shop": "Shop all", "/wishlist": "Your wishlist", "/auth": "My account", "/checkout": "Shopping bag", "/help": "Help & returns", "/admin": "Manage catalog" };
 const metadata = (key, content, attribute = "name") => {
   let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
   if (!tag) { tag = document.createElement("meta"); tag.setAttribute(attribute, key); document.head.append(tag); }

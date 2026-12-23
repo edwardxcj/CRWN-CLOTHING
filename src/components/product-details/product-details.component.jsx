@@ -81,7 +81,7 @@ const ProductDetails = ({ product, onAddToCart, backLink }) => {
     <div className="product-details">
       <ProductPhoto key={product.id} photos={photos} name={name} />
       <div className="product-details__summary">
-        <div className="product-details__eyebrow"><span>The everyday collection</span><span>{options.brand}{product.category ? ` / ${categoryLabel(product.category)}` : ""}</span></div>
+        <div className="product-details__eyebrow"><span>AFTERHOURS / Collection 001</span><span>{options.brand}{product.category ? ` / ${categoryLabel(product.category)}` : ""}</span></div>
         <h1>{name}</h1>
         <p className="product-details__price">{formatPrice(price)} <span>USD</span></p>
         {description && <p className="product-details__description">{description}</p>}

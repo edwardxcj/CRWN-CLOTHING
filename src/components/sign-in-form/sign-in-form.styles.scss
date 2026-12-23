@@ -1,4 +1,4 @@
-.account-separator { display: flex; align-items: center; gap: 13px; padding-block: 3px; color: var(--muted); font-size: .72rem; }
+.account-separator { display: flex; align-items: center; gap: 13px; padding-block: 3px; color: var(--muted); font: .65rem var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
 .account-separator::before, .account-separator::after { height: 1px; flex: 1; background: var(--line); content: ''; }
 .account-form .account-forgot { justify-self: end; min-height: 44px; display: inline-flex; align-items: center; font-size: .73rem; }
 .account-form [role="status"] { color: var(--muted); font-size: .77rem; line-height: 1.75; }

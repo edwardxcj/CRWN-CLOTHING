@@ -1,21 +1,21 @@
-.address-book { min-width: 0; padding: 24px; border: 1px solid var(--line); background: var(--white); scroll-margin-top: 1.5rem; }
-.address-book h2 { margin: 0 0 20px; font: 500 clamp(1.25rem, 2.5vw, 1.55rem)/1.2 var(--font-display); letter-spacing: -.045em; }
+.address-book { min-width: 0; padding: 26px 0 0; border-top: 1px solid var(--line); background: transparent; scroll-margin-top: 1.5rem; }
+.address-book h2 { margin: 0 0 20px; font: 500 clamp(1.4rem, 2.8vw, 1.9rem)/1.1 var(--font-display); letter-spacing: -.045em; }
 .address-book h3 { font-size: 1rem; font-weight: 500; margin-bottom: 20px; letter-spacing: -.025em; }
 .address-book > p { font-size: .82rem; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
-.address-book [role="alert"] { color: var(--accent-ink); }
+.address-book [role="alert"] { color: var(--error); }
 .address-book__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 0 0 20px; padding: 0; list-style: none; }
-.address-book__list li { min-width: 0; padding: 18px; border: 1px solid var(--line); }
+.address-book__list li { min-width: 0; padding: 18px; border: 1px solid var(--line); background: var(--surface); }
 .address-book__list strong { font-size: .85rem; font-weight: 500; }
 .address-book__list p { margin: 12px 0; color: var(--muted); font-size: .78rem; line-height: 1.8; overflow-wrap: anywhere; }
-.address-book__default { display: inline-block; margin-left: 8px; padding: 3px 6px; font-size: .64rem; color: var(--accent-ink); background: var(--accent-soft); }
+.address-book__default { display: inline-block; margin-left: 8px; padding: 3px 6px; font: .64rem var(--font-mono); letter-spacing: .035em; text-transform: uppercase; color: var(--on-accent); background: var(--olive); }
 .address-book__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .address-book__actions button { min-height: 44px; font: inherit; font-size: .75rem; }
 .address-book__actions button:not(.store-button) { border: 0; padding: 0; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 .address-book__form { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 .address-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.address-form label { display: grid; gap: 7px; min-width: 0; font-size: .78rem; }
-.address-form input { min-width: 0; width: 100%; min-height: 47px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: .9rem; }
+.address-form label { display: grid; gap: 7px; min-width: 0; font: .7rem var(--font-mono); }
+.address-form input { min-width: 0; width: 100%; min-height: 47px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; font-family: var(--font-body); font-size: .9rem; }
 .address-book__checkbox { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 18px 0; font-size: .77rem; }
 .address-book__checkbox input { accent-color: var(--olive); }
-@media(max-width:900px) { .address-book__list { grid-template-columns: minmax(0,1fr); } .address-book { padding: 20px; } }
-@media(max-width:600px) { .address-form { grid-template-columns: minmax(0,1fr); } .address-book { padding: 18px; } .address-form input { font-size: 1rem; } }
+@media(max-width:900px) { .address-book__list { grid-template-columns: minmax(0,1fr); } .address-book { padding: 22px 0 0; } }
+@media(max-width:600px) { .address-form { grid-template-columns: minmax(0,1fr); } .address-book { padding: 22px 0 0; } .address-form input { font-size: 1rem; } }

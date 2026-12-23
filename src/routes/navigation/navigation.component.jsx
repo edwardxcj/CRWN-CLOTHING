@@ -83,7 +83,7 @@ const SiteFooter = ({ signedIn, openBag }) => (
       <div className="site-footer__main">
         <div className="site-footer__brand">
           <Wordmark />
-          <p>Good pieces. Great possibilities.</p>
+          <p>Independent by design.<br />Your city. Your uniform.</p>
         </div>
         <nav aria-label="Shop footer" className="site-footer__links">
           <h2 className="eyebrow">Explore</h2>
@@ -98,7 +98,7 @@ const SiteFooter = ({ signedIn, openBag }) => (
         </nav>
       </div>
       <div className="site-footer__bottom">
-        <span>© {new Date().getFullYear()} CRWN Clothing · The everyday wardrobe, reconsidered.</span>
+        <span>© {new Date().getFullYear()} CRWN Clothing · Off the clock. In your element.</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
@@ -146,11 +146,15 @@ const Navigation = () => {
       <PageMetadata />
       <header className="site-header" id="top">
         <div className="site-header__strip">
-          <span>A new perspective on everyday.</span>
+          <span>CRWN / Independent wardrobe</span>
+          <Link to="/help">Help &amp; returns <StoreIcon name="diagonal" size={12} /></Link>
         </div>
         <div className="site-header__bar container">
           <Wordmark />
-          <div className="site-header__masthead" aria-hidden="true"><span>Clothing for<br />the way you live.</span><span>The everyday issue<br />Collection / 01</span></div>
+          <div className="site-header__navigation">
+            <button type="button" className="header-icon site-header__menu" aria-label="Open menu" aria-haspopup="dialog" aria-controls="store-menu" onClick={() => menuRef.current.showModal()}><StoreIcon name="menu" /></button>
+            <nav className="site-header__nav" aria-label="Main navigation"><ShopNav /></nav>
+          </div>
           <div className="site-header__actions">
             <button type="button" className="header-icon" aria-label="Search the shop" aria-haspopup="dialog" aria-controls="store-search" onClick={() => {
               searchRef.current.showModal();
@@ -165,11 +169,6 @@ const Navigation = () => {
               <span className="header-bag-count" aria-hidden="true">{cartCount}</span>
             </button>
           </div>
-        </div>
-        <div className="site-header__navigation container">
-          <button type="button" className="header-icon site-header__menu" aria-label="Open menu" aria-haspopup="dialog" aria-controls="store-menu" onClick={() => menuRef.current.showModal()}><StoreIcon name="menu" /></button>
-          <nav className="site-header__nav" aria-label="Main navigation"><ShopNav /></nav>
-          <Link to="/help" className="site-header__care">Made for your everyday <StoreIcon name="diagonal" size={14} /></Link>
         </div>
       </header>
       <dialog ref={menuRef} id="store-menu" className="mobile-menu" aria-labelledby="store-menu-title" onClick={(event) => {

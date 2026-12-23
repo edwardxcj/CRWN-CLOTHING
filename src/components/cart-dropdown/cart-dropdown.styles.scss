@@ -8,7 +8,7 @@ body:has(.bag-drawer[open]) {
   margin: 0;
   padding: 0;
   border: 0;
-  width: min(100%, 28rem);
+  width: min(100%, 30rem);
   max-width: none;
   height: 100%;
   height: 100dvh;
@@ -38,14 +38,15 @@ body:has(.bag-drawer[open]) {
   h2 {
     margin: 0;
     font-family: var(--font-display, Manrope, Arial, sans-serif);
-    font-size: 2.2rem;
-    font-weight: 500;
-    line-height: 1.1;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
   }
 
   p {
     margin: .35rem 0 0;
-    font-size: .84rem;
+    font: .68rem var(--font-mono);
     color: var(--muted, #625f54);
   }
 }
@@ -101,7 +102,7 @@ body:has(.bag-drawer[open]) {
 
 .bag-drawer__continue {
   justify-self: center;
-  min-height: 2rem;
+  min-height: 2.75rem;
   padding: 0;
   background: transparent;
   color: inherit;
@@ -128,5 +129,5 @@ body:has(.bag-drawer[open]) {
 }
 
 .bag-drawer__header h2 { letter-spacing: -.05em; }
-.bag-drawer__footer { background: var(--white); }
+.bag-drawer__footer { background: var(--surface); }
 .bag-drawer .cart-sync-notice { margin: 0; border-inline: 0; }

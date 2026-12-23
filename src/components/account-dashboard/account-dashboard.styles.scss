@@ -4,24 +4,26 @@
 }
 
 .account-dashboard__heading {
-  padding-bottom: 25px;
-  margin-bottom: 34px;
+  padding-bottom: 30px;
+  margin-bottom: 40px;
   border-bottom: 1px solid var(--line);
 
   h1 {
     margin-top: 8px;
-    font: 500 clamp(2.65rem, 5.2vw, 4.1rem) / 1.06 var(--font-display);
+    font: 600 clamp(2.75rem, 6.8vw, 5.25rem) / .96 var(--font-display);
+    text-transform: uppercase;
     letter-spacing: -.065em;
   }
 }
 
-.account-dashboard__eyebrow { margin-top: 25px; color: var(--accent-ink); }
+.account-dashboard__eyebrow { margin-top: 28px; color: var(--accent-ink); font-family: var(--font-mono); font-weight: 400; letter-spacing: .08em; }
 .account-dashboard__breadcrumb {
   display: flex;
   align-items: center;
   gap: .65rem;
   color: var(--muted);
-  font-size: .75rem;
+  font-size: .7rem;
+  font-family: var(--font-mono);
 
   a:hover { text-decoration: underline; text-underline-offset: .25em; }
 }
@@ -36,7 +38,7 @@
 .account-dashboard__sidebar,
 .account-dashboard__panels { min-width: 0; }
 .account-dashboard__sidebar { border-right: 1px solid var(--line); padding-right: 24px; }
-.account-dashboard__panels { display: grid; gap: 23px; }
+.account-dashboard__panels { display: grid; gap: 30px; }
 .account-dashboard__identity {
   display: flex;
   align-items: center;
@@ -54,9 +56,9 @@
   width: 46px;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
   font: 500 1rem / 1 var(--font-body);
 
   img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -82,17 +84,17 @@
   a > svg:first-child { width: 16px; height: 16px; }
   a > svg:last-child { width: 13px; height: 13px; opacity: .6; }
   a:hover, a:focus-visible { background: var(--accent-soft); color: var(--accent-ink); }
-  a[href="#demo-orders"] { color: var(--accent-ink); background: var(--accent-soft); }
+  a[href="#demo-orders"] { color: var(--on-accent); background: var(--olive); }
 }
 
 .account-dashboard__welcome {
   padding: 0 0 3px;
 
-  h2 { font: 500 clamp(1.75rem, 3vw, 2.3rem) / 1.15 var(--font-display); letter-spacing: -.055em; overflow-wrap: anywhere; }
+  h2 { font: 500 clamp(1.75rem, 3vw, 2.3rem) / 1.08 var(--font-display); letter-spacing: -.055em; overflow-wrap: anywhere; }
   p { margin-top: 8px; color: var(--muted); font-size: .8rem; line-height: 1.7; }
 }
 
-.account-dashboard__panel { min-width: 0; padding: 24px; border: 1px solid var(--line); background: var(--white); }
+.account-dashboard__panel { min-width: 0; padding: 26px 0 0; border-top: 1px solid var(--line); background: transparent; }
 #demo-orders, #personal-details { scroll-margin-top: 1.5rem; }
 .account-dashboard__panel-heading {
   display: flex;
@@ -103,7 +105,7 @@
   min-height: 44px;
   margin-bottom: 18px;
 
-  h2 { font: 500 clamp(1.25rem, 2.5vw, 1.55rem) / 1.2 var(--font-display); letter-spacing: -.045em; }
+  h2 { font: 500 clamp(1.4rem, 2.8vw, 1.9rem) / 1.1 var(--font-display); letter-spacing: -.05em; }
   .store-button { min-height: 44px; padding: 10px 15px; font-size: .75rem; }
 }
 
@@ -115,7 +117,7 @@
   padding-top: 17px;
   border-top: 1px solid var(--line);
 
-  dt { color: var(--muted); font-size: .73rem; font-weight: 400; }
+  dt { color: var(--muted); font-family: var(--font-mono); font-size: .65rem; font-weight: 400; letter-spacing: .035em; text-transform: uppercase; }
   dd { margin: 7px 0 0; font-size: .85rem; font-weight: 500; overflow-wrap: anywhere; }
 }
 
@@ -126,11 +128,11 @@
   gap: 7px;
   min-width: 0;
 
-  label { font-size: .8rem; font-weight: 500; }
+  label { font-family: var(--font-mono); font-size: .7rem; font-weight: 400; letter-spacing: .025em; }
   label span { color: var(--muted); font-size: .75rem; font-weight: 400; }
   input { width: 100%; min-width: 0; min-height: 47px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font-size: .9rem; }
   input[type="file"] { padding: 9px; font-size: .75rem; }
-  input[aria-invalid="true"] { border-color: var(--accent-ink); }
+  input[aria-invalid="true"] { border-color: var(--error); }
   input:read-only { color: var(--muted); }
 }
 
@@ -140,16 +142,16 @@
 .account-dashboard .store-button:disabled { opacity: .55; cursor: not-allowed; }
 .account-dashboard__hint, .account-dashboard__error, .account-dashboard__notice, .account-dashboard__success { font-size: .77rem; line-height: 1.65; }
 .account-dashboard__hint { color: var(--muted); }
-.account-dashboard__error { color: var(--accent-ink); }
+.account-dashboard__error { color: var(--error); }
 .account-dashboard__panel > .account-dashboard__error { margin-top: 12px; }
 .account-dashboard__notice { margin-bottom: 16px; padding: 12px 14px; border-left: 2px solid var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink); }
-.account-dashboard__success { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--accent-ink); font-weight: 500; }
-.account-dashboard__photo-preview { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; }
+.account-dashboard__success { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--success); font-weight: 500; }
+.account-dashboard__photo-preview { width: 70px; height: 70px; border: 1px solid var(--line); object-fit: cover; }
 
 @media (max-width: 900px) {
   .account-dashboard__layout { grid-template-columns: 190px minmax(0, 1fr); gap: 25px; }
   .account-dashboard__sidebar { padding-right: 20px; }
-  .account-dashboard__panel { padding: 20px; }
+  .account-dashboard__panel { padding: 22px 0 0; }
   .account-dashboard__form { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -163,7 +165,7 @@
   .account-dashboard__shortcuts a { display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 10px 5px; min-height: 65px; font-size: .7rem; }
   .account-dashboard__shortcuts a > svg:last-child { display: none; }
   .account-dashboard__panels { gap: 18px; }
-  .account-dashboard__panel { padding: 18px; }
+  .account-dashboard__panel { padding: 22px 0 0; }
   .account-dashboard__welcome h2 { font-size: 1.8rem; }
   .account-dashboard__field input { font-size: 1rem; }
 }

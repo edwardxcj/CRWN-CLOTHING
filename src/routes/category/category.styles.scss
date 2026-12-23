@@ -1,4 +1,4 @@
 .category-container { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3rem 1.5rem; }
-.category-title { margin: 0 0 2rem; font: 500 clamp(2.7rem,6vw,5rem)/1.05 var(--font-display); letter-spacing: -.06em; }
+.category-title { margin: 0 0 2rem; font: 600 clamp(2.9rem,6.5vw,5.6rem)/.98 var(--font-display); letter-spacing: -.07em; }
 @media(max-width:850px) { .category-container { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem 1.1rem; } }
 @media(max-width:640px) { .category-container { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.9rem .8rem; } }
