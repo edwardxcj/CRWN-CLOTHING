@@ -2,8 +2,10 @@ import styled from "styled-components";
 
 export const FormInputLabel = styled.label`
   color: var(--ink);
-  font-size: 0.81rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
 `;
 
 export const Input = styled.input`

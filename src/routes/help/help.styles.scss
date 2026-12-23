@@ -1,33 +1,33 @@
 .help-page { padding-block: clamp(32px, 5vw, 64px) clamp(54px, 7vw, 90px); max-width: 1260px; }
 .help-page__heading { max-width: 790px; margin-bottom: 30px; }
 .help-page__heading .eyebrow { color: var(--accent-ink); }
-.help-page__heading h1 { margin: 10px 0 18px; font: 500 clamp(2.7rem, 5.7vw, 4.5rem)/1.05 var(--font-display); letter-spacing: -.065em; }
+.help-page__heading h1 { margin: 10px 0 18px; font: 600 clamp(2.7rem, 6.8vw, 5.25rem)/.98 var(--font-display); letter-spacing: -.065em; text-transform: uppercase; }
 .help-page__heading p:last-child { color: var(--muted); font-size: .9rem; line-height: 1.8; }
-.help-page__navigation { display: flex; flex-wrap: wrap; gap: 12px 34px; padding: 13px 0; margin-bottom: 36px; border-block: 1px solid var(--line); font-size: .78rem; }
+.help-page__navigation { display: flex; flex-wrap: wrap; gap: 12px 34px; padding: 13px 0; margin-bottom: 36px; border-block: 1px solid var(--line); font: .7rem var(--font-mono); }
 .help-page__navigation a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .3em; }
-.help-page h2 { font: 500 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--font-display); letter-spacing: -.045em; margin: 0 0 22px; }
+.help-page h2 { font: 500 clamp(1.5rem, 3vw, 2.05rem)/1.1 var(--font-display); letter-spacing: -.045em; margin: 0 0 22px; }
 .help-page__faq { margin-bottom: 36px; scroll-margin-top: 24px; }
 .help-page__faq details { border-top: 1px solid var(--line); }
 .help-page__faq details:last-child { border-bottom: 1px solid var(--line); }
-.help-page__faq summary { padding: 23px 0; font-size: .88rem; cursor: pointer; line-height: 1.6; }
+.help-page__faq summary { padding: 23px 0; font: 500 clamp(1rem, 2vw, 1.3rem)/1.4 var(--font-display); cursor: pointer; line-height: 1.6; }
 .help-page__faq details p { padding: 0 30px 23px 0; max-width: 810px; color: var(--muted); font-size: .82rem; line-height: 1.9; }
-.help-page__panel { min-width: 0; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line); background: var(--white); }
+.help-page__panel { min-width: 0; padding: clamp(20px, 3vw, 30px); border-top: 1px solid var(--line); background: transparent; }
 .help-page__panel > p { color: var(--muted); font-size: .82rem; line-height: 1.9; margin-bottom: 19px; }
 .help-page__delivery { margin-bottom: 36px; scroll-margin-top: 24px; }
 .help-page__support-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; scroll-margin-top: 24px; }
 .help-page form, .help-page form label { display: grid; gap: 8px; min-width: 0; }
 .help-page form { gap: 20px; }
-.help-page form label { font-size: .78rem; }
-.help-page input, .help-page select, .help-page textarea { min-width: 0; min-height: 47px; width: 100%; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); padding: 12px; font: inherit; font-size: .85rem; }
+.help-page form label { font: .7rem var(--font-mono); line-height: 1.5; }
+.help-page input, .help-page select, .help-page textarea { min-width: 0; min-height: 47px; width: 100%; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); padding: 12px; font: inherit; font-family: var(--font-body); font-size: .85rem; }
 .help-page textarea { min-height: 160px; resize: vertical; }
 .help-page__hint { color: var(--muted); font-size: .72rem; line-height: 1.7; }
-.help-page [role="alert"] { color: var(--accent-ink); }
+.help-page [role="alert"] { color: var(--error); }
 .help-page [role="status"] { font-size: .8rem; line-height: 1.7; overflow-wrap: anywhere; }
 .help-page__requests { list-style: none; padding: 0; margin: 0; }
 .help-page__requests li { padding: 20px 0; border-top: 1px solid var(--line); }
 .help-page__requests li > div { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: .82rem; }
 .help-page__requests li > div strong { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
-.help-page__requests li > div span { color: var(--accent-ink); background: var(--accent-soft); padding: 3px 7px; font-size: .67rem; text-transform: capitalize; }
+.help-page__requests li > div span { color: var(--accent-ink); background: var(--accent-soft); padding: 3px 7px; font: .62rem var(--font-mono); text-transform: uppercase; letter-spacing: .025em; }
 .help-page__requests li p { color: var(--muted); font-size: .71rem; line-height: 1.8; margin-top: 10px; overflow-wrap: anywhere; }
 .help-page__requests li .help-page__message { color: var(--ink); font-size: .8rem; white-space: pre-wrap; }
 .help-page__requests .store-text-link { display: inline-flex; min-height: 44px; align-items: center; font-size: .75rem; margin-top: 6px; }

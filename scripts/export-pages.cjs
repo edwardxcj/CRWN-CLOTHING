@@ -68,7 +68,7 @@ async function loadCatalogOverrides(root, env = process.env, fetchImpl = fetch) 
 
 async function exportPages(root, catalog, overrides) {
   const template = await fs.readFile(path.join(root, "build/index.html"), "utf8");
-  const pages = [{ route: "/", title: "The Everyday Edit", image: "/media/everyday-edit.webp" }, { route: "/shop", title: "Shop all" }, { route: "/help", title: "Help & returns" }];
+  const pages = [{ route: "/", title: "AFTERHOURS", image: "/media/everyday-edit.webp" }, { route: "/shop", title: "Shop all" }, { route: "/help", title: "Help & returns" }];
   for (const category of catalog) {
     pages.push({ route: `/shop/${category.title.toLowerCase()}`, title: category.title });
     for (const base of category.items) {

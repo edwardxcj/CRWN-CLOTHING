@@ -7,8 +7,9 @@
     margin: 1.1rem 0 clamp(2rem, 4vw, 3.5rem);
     font-family: var(--font-display, Manrope, Arial, sans-serif);
     font-size: clamp(2.75rem, 6vw, 5rem);
-    font-weight: 500;
-    line-height: 1.08;
+    font-weight: 600;
+    line-height: .98;
+    text-transform: uppercase;
     letter-spacing: -.04em;
   }
 }
@@ -17,7 +18,7 @@
   display: flex;
   gap: .65rem;
   color: var(--muted, #625f54);
-  font-size: .84rem;
+  font: .7rem var(--font-mono);
 
   a:hover {
     text-decoration: underline;
@@ -40,8 +41,9 @@
   margin: 0;
   padding-bottom: .9rem;
   border-bottom: 1px solid var(--line, #d9d6cc);
-  font-size: .9rem;
-  font-weight: 700;
+  font: .75rem var(--font-mono);
+  letter-spacing: .035em;
+  text-transform: uppercase;
 }
 
 .checkout__items {
@@ -58,7 +60,7 @@
   h2 {
     margin: 0 0 1.5rem;
     font-family: var(--font-display, Manrope, Arial, sans-serif);
-    font-size: clamp(1.45rem, 2vw, 1.85rem);
+    font-size: clamp(1.65rem, 2.6vw, 2.1rem);
     font-weight: 500;
   }
 
@@ -105,7 +107,7 @@
   margin: 0 0 1.7rem;
   font-size: .88rem;
 
-  dt { color: var(--muted, #625f54); }
+  dt { color: var(--muted, #625f54); font: .65rem var(--font-mono); text-transform: uppercase; letter-spacing: .025em; }
   dd { margin: .2rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
 }
 
@@ -194,7 +196,7 @@
 
 .checkout h1 { letter-spacing: -.055em; }
 .checkout__summary h2, .checkout__empty h2 { letter-spacing: -.04em; }
-.checkout__summary { background: var(--white); }
-.checkout__receipt { max-width: 48rem; background: var(--white); }
+.checkout__summary { background: var(--surface); border-top: 3px solid var(--olive); }
+.checkout__receipt { max-width: 48rem; background: var(--surface); border-top: 3px solid var(--olive); }
 .checkout__delivery-receipt p { overflow-wrap: anywhere; }
 @media (min-width: 871px) { .checkout__summary { position: sticky; top: 24px; } }
