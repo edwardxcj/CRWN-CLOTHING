@@ -1,0 +1,47 @@
+name: Verify Netlify deployment
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+# Netlify builds and publishes the site. This job only reads its public URLs.
+permissions: {}
+
+concurrency:
+  group: netlify-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      SITE: ${{ github.event_name == 'pull_request' && format('https://deploy-preview-{0}--admirable-edward-016767.netlify.app', github.event.number) || 'https://crownclothings.com' }}
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'Preview' || 'Production' }}
+      url: ${{ env.SITE }}
+    steps:
+      - name: Wait for the matching commit and check the storefront
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Waiting for $REVISION at $SITE"
+          for attempt in {1..45}; do
+            if current=$(curl -fs --max-time 8 "$SITE/deploy-revision.txt?ref=$REVISION") &&
+               [[ "$current" == "$REVISION" ]]; then
+              curl -fsS --retry 2 --max-time 15 "$SITE/" -o index.html
+              grep -q 'id="root"' index.html
+              bundle=$(grep -oE '/static/js/main\.[a-f0-9]+\.js' index.html | head -1)
+              curl -fsS --retry 2 --max-time 15 "$SITE$bundle" -o main.js
+              test -s main.js
+              echo "Verified $SITE at $REVISION"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Netlify did not serve the expected revision at $SITE. Check the Netlify build log."
+          exit 1

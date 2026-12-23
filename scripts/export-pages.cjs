@@ -105,7 +105,15 @@ async function main() {
   const catalog = await loadBundledCatalog(root);
   const overrides = await loadCatalogOverrides(root);
   const pages = await exportPages(root, catalog, overrides);
+  await writeDeployRevision(root, process.env);
   console.log(`Exported ${pages.length} route-specific share pages and sitemap using the public catalog snapshot.`);
+}
+
+// GitHub checks the published build, including on stable URLs reused by later deploys.
+async function writeDeployRevision(root, { NETLIFY, COMMIT_REF }) {
+  if (NETLIFY !== "true" || !COMMIT_REF) return;
+  if (!/^[a-f0-9]{40}$/.test(COMMIT_REF)) throw new Error("Invalid Netlify commit reference");
+  await fs.writeFile(path.join(root, "build/deploy-revision.txt"), COMMIT_REF + "\n");
 }
 
 async function loadBundledCatalog(root) {
@@ -115,5 +123,5 @@ async function loadBundledCatalog(root) {
   return (await import(`data:text/javascript;base64,${source.toString("base64")}`)).default;
 }
 
-module.exports = { decodeFirestoreValue, fetchCatalogOverrides, loadCatalogOverrides, exportPages, loadBundledCatalog };
+module.exports = { decodeFirestoreValue, fetchCatalogOverrides, loadCatalogOverrides, exportPages, loadBundledCatalog, writeDeployRevision };
 if (require.main === module) main().catch((error) => { console.error(error); process.exitCode = 1; });
